@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exe File Center</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .circle-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid lab(70.06% -6.39 -46.38);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1 class="glow-text">SAKIB EXE!</h1>
+            <img src="sakib.jpeg" alt="Profile Picture" class="circle-img">
+            <div class="splash-loader"></div>
+        </div>
+    </div>
+
+    <div class="card-container">
+        <div class="profile-header">
+            <div class="avatar-glow">
+                <i class="fas fa-cloud-download-alt"></i>
+            </div>
+            <h1>Exe File Center</h1>
+            <p>Get all official files, repos, and social links below</p>
+        </div>
+
+        <div class="music-player-box">
+            <h3><i class="fas fa-music"></i> YouTube Player & Downloader</h3>
+            <div class="search-bar">
+                <input type="text" id="musicName" placeholder="Paste YouTube URL or Search Video...">
+                <button id="playMusicBtn"><i class="fas fa-play"></i></button>
+            </div>
+            <p id="musicStatus">No track selected</p>
+
+            <div id="player-view-container"
+                style="display: none; margin-top: 15px; border-radius: 12px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0;">
+            </div>
+
+            <div id="yt-download-options" class="download-options-grid"
+                style="display: none; margin-top: 15px; gap: 10px;">
+                <a href="#" id="dlMp3Btn" target="_blank" class="dl-action-btn mp3-dl"><i class="fas fa-headphones"></i>
+                    Download MP3</a>
+                <a href="#" id="dlMp4Btn" target="_blank" class="dl-action-btn mp4-dl"><i class="fas fa-video"></i>
+                    Download MP4</a>
+            </div>
+        </div>
+
+        <div class="links-wrapper">
+            <a href="https://app.mediafire.com/folder/myfiles" target="_blank" class="file-btn mediafire"
+                data-link="MediaFire">
+                <span class="btn-content"><i class="fas fa-fire-alt"></i><span class="btn-text">Download via
+                        MediaFire</span></span>
+                <i class="fas fa-external-link-alt arrow-icon"></i>
+            </a>
+            <a href="https://github.com/galaxyhasnat0" target="_blank" class="file-btn github" data-link="GitHub">
+                <span class="btn-content"><i class="fab fa-github"></i><span class="btn-text">GitHub
+                        Repository</span></span>
+                <i class="fas fa-external-link-alt arrow-icon"></i>
+            </a>
+            <a href="https://drive.google.com/file/d/1AuK8pYu-SwXJV-Ve8gzu4xKaLQ3QCN7S/view?usp=sharing" target="_blank"
+                class="file-btn gdrive" data-link="Google Drive">
+                <span class="btn-content"><i class="fab fa-google-drive"></i><span class="btn-text">Google Drive
+                        Storage</span></span>
+                <i class="fas fa-external-link-alt arrow-icon"></i>
+            </a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="social-section">
+            <h3>Connect With Me</h3>
+            <div class="social-icons-grid">
+                <a href="http://www.youtube.com/@BOOMZONEX" target="_blank" class="social-icon youtube"
+                    data-link="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://discord.gg/RmjJutX7gj" target="_blank" class="social-icon discord"
+                    data-link="Discord"><i class="fab fa-discord"></i></a>
+                <a href="https://whatsapp.com/dl/" target="_blank" class="social-icon whatsapp" data-link="WhatsApp"><i
+                        class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/share/14fk187qGBA/" target="_blank" class="social-icon facebook"
+                    data-link="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/boomzonex?igsh=N3gyczB1ZWFiem1u" target="_blank"
+                    class="social-icon instagram" data-link="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@boomzonex0" target="_blank" class="social-icon tiktok"
+                    data-link="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div id="floating-chat-widget">
+        <div id="chat-widget-header">
+            <span id="chat-header-title"><i class="fas fa-user-lock"></i> Secure Chat Gate</span>
+            <i class="fas fa-chevron-up" id="chat-toggle-icon"></i>
+        </div>
+
+        <div id="chat-widget-body" style="display: none;">
+
+            <div id="chat-auth-screen" class="chat-screen">
+                <p style="font-size: 11px; color: #888; text-align: center; margin-bottom: 8px;">Create account or login
+                    to chat securely</p>
+                <div class="auth-input-group">
+                    <input type="text" id="authUsername" placeholder="Enter Username...">
+                    <input type="password" id="authPassword" placeholder="Enter Password...">
+                </div>
+                <div class="auth-btn-row">
+                    <button id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    <button id="signupBtn" style="background: #2ecc71; color: #fff;"><i class="fas fa-user-plus"></i>
+                        Register</button>
+                </div>
+            </div>
+
+            <div id="chat-users-screen" class="chat-screen" style="display: none;">
+                <div class="user-profile-bar">
+                    <span id="loggedUserName" style="color: #00fff0; font-weight: 700; font-size: 11px;">Guest</span>
+                    <button id="logoutBtn" title="Logout Account"><i class="fas fa-power-off"></i></button>
+                </div>
+                <p style="font-size: 11px; color: #888; margin: 5px 0;">Select a user to chat:</p>
+                <div id="active-inbox-users-list">
+                </div>
+            </div>
+
+            <div id="chat-messaging-screen" class="chat-screen" style="display: none;">
+                <div class="chat-back-navigation">
+                    <button id="backToUsersBtn"><i class="fas fa-arrow-left"></i> Back</button>
+                    <span id="currentChatTargetName"
+                        style="color: #fff; font-weight: 600; font-size: 12px;">Chatting...</span>
+                </div>
+
+                <div id="chat-messages-container">
+                </div>
+
+                <div class="chat-input-deck">
+                    <input type="text" id="chatMessage" placeholder="Type private message...">
+                    <input type="file" id="chatFileInput" accept="image/*, .zip, .rar, .txt, .pdf"
+                        style="display: none;">
+                    <button id="fileTriggerBtn" title="Share File"><i class="fas fa-paperclip"></i></button>
+                    <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <p id="chatUploadStatus"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
